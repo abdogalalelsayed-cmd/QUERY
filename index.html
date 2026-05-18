@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محاكي استعلامات قواعد البيانات | SQL Query Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <i class="fas fa-database"></i>
+                <h1>المحاكي التفاعلي لاستعلامات SQL</h1>
+            </div>
+            <p>تعلم كيف تعمل الاستعلامات خطوة بخطوة مع عرض النتائج الحية</p>
+        </header>
+
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="searchInput" placeholder="ابحث عن استعلام...">
+                </div>
+                <div class="query-list" id="queryList">
+                    <!-- Queries will be injected here -->
+                </div>
+            </aside>
+
+            <section class="workspace">
+                <div class="panel query-panel">
+                    <div class="panel-header">
+                        <h2><i class="fas fa-terminal"></i> كود الاستعلام (Query)</h2>
+                        <button id="runBtn" class="btn primary-btn"><i class="fas fa-play"></i> تشغيل (Run)</button>
+                    </div>
+                    <div class="code-container">
+                        <pre><code id="sqlCode" class="language-sql">-- حدد استعلاماً من القائمة الجانبية للبدء</code></pre>
+                    </div>
+                </div>
+
+                <div class="results-area" id="resultsArea">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-target="explanationTab"><i class="fas fa-lightbulb"></i> الشرح والتفصيل</button>
+                        <button class="tab-btn" data-target="outputTab"><i class="fas fa-table"></i> النتيجة (Output)</button>
+                    </div>
+
+                    <div class="tab-content active" id="explanationTab">
+                        <div class="explanation-container">
+                            <h3 id="queryTitle">عنوان الاستعلام</h3>
+                            <p id="queryDescription" class="query-desc">وصف عام لما يفعله هذا الاستعلام.</p>
+                            
+                            <div class="breakdown" id="queryBreakdown">
+                                <!-- Breakdown items will go here -->
+                                <div class="empty-state">
+                                    <i class="fas fa-magic"></i>
+                                    <p>اضغط على "تشغيل" لرؤية شرح مفصل لكل جزء من الاستعلام</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="outputTab">
+                        <div class="table-container" id="tableContainer">
+                            <div class="empty-state">
+                                <i class="fas fa-table"></i>
+                                <p>اضغط على "تشغيل" لرؤية البيانات الناتجة</p>
+                            </div>
+                            <!-- Table will be injected here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
